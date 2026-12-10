@@ -22,12 +22,12 @@ Clear page/CDN caches after changing delivery settings. To restore originals, un
 
 ## Current limitations
 
-Development preview 0.8.1; prior 0.6.4 tested on one local WordPress environment and a GoDaddy live pilot.
+Version 0.9.0 is the public release of the tested 0.9.0-rc.2 code. Validated on local WordPress and two production websites. Public images only; third-party access controls and cached copies require separate review.
 Matching full attachments and registered non-cropped proportional sizes in complete front-end HTML documents, including custom templates, carousels, classic thumbnails and core blocks, are eligible; existing picture elements, unknown/cropped srcsets, unsupported formats and external URLs are skipped.
 JPEG images with non-normal EXIF orientation, animated PNGs, sources over 16 MiB or 12 megapixels, and insufficient-memory jobs are skipped.
 Default quality 82, maximum output width 1536, bulk jobs up to three images, delivery pilot cap 100 attachments.
 Derivatives require verified 0644 modes on POSIX; Windows does not use that check. Public HTTP delivery must still be verified on the host.
-Originals and derivatives are retained on deactivation. Permanent Media Library deletion removes generated WebP variants; Trash retains them. Purge page caches after deleting media. Files removed directly via FTP are not detected.
+Originals and derivatives are retained on deactivation. Permanent Media Library deletion removes generated WebP variants; privacy changes attempt origin cleanup. Use Remove generated copies to manually remove WebP files without deleting originals. Purge page caches after deleting media. Files removed directly via FTP are not detected.
 Legacy browser hardware, WooCommerce, unrelated themes, CDNs, multisite and broad performance benchmarks have not yet been validated. CSS backgrounds, partial/streamed responses, client-generated markup, cropped sizes and unknown lazy-loading markup are not covered.
 Ensure your hosting configuration prohibits script execution in uploads; caches must bypass logged-in users and inspector requests.
 Back up before production deployment.

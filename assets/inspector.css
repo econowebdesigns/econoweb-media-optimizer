@@ -1,0 +1,9 @@
+#ewmo-inspector-overlay{position:fixed;inset:0;z-index:99990;pointer-events:none}
+#ewmo-inspector-overlay .ewmo-inspector-label{position:absolute;max-width:calc(100vw - 12px);padding:4px 7px;border-radius:4px;background:#263238;color:white;font:600 11px/1.4 system-ui,sans-serif;box-shadow:0 1px 4px #0005;pointer-events:none}
+#ewmo-inspector-overlay .ewmo-inspector-active{background:#14532d}
+#ewmo-inspector-overlay .ewmo-inspector-fallback{background:#854d0e}
+#ewmo-inspector-overlay .ewmo-inspector-modern{background:#1e40af}
+#ewmo-inspector-overlay .ewmo-inspector-error{background:#991b1b}
+#ewmo-inspector-summary{position:fixed;right:12px;bottom:12px;z-index:99991;width:min(360px,calc(100vw - 24px));max-height:45vh;overflow:auto;box-sizing:border-box;padding:12px;background:#fff;color:#17212b;border:1px solid #aab4bf;border-radius:8px;box-shadow:0 2px 12px #0003;font:13px/1.45 system-ui,sans-serif}
+#ewmo-inspector-summary p,#ewmo-inspector-summary ul{margin:6px 0}#ewmo-inspector-summary ul{padding-left:18px}#ewmo-inspector-summary button{font:inherit;color:#17212b;background:#f2f4f6;border:1px solid #8895a1;border-radius:4px;padding:5px 9px;cursor:pointer}
+#ewmo-inspector-overlay [hidden],#ewmo-inspector-summary [hidden]{display:none!important}

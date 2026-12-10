@@ -26,3 +26,20 @@
 ## 0.6.2 and earlier
 - Non-destructive responsive WebP generation, media library controls, global pause, optional upload automation, storage reporting and administrator inspector.
 
+
+## 0.9.0-rc.1
+- Public-media eligibility and integration veto; stricter canonical paths.
+- Persistent striped locks, deferred deletion retry, bounded HTML and storage scans.
+- Reject malformed manifests and non-scalar AJAX fields; restrict diagnostic cache headers to authorized requests.
+- Release candidate pending integration and independent security checks.
+
+## 0.9.0-rc.2
+- Remove generated copies on restricted WordPress parent status/password changes and attachment updates; administrator-controlled manual removal.
+- Sanitize and unslash AJAX inputs; fix Windows readability detection using an actual bounded read.
+- Local WordPress role and privacy integration checks; focused Plugin Check security scan: zero errors, four intentional uncached database-query warnings.
+- CDN and external ACL limitations remain; not a stable release.
+
+## 0.9.0
+- Promote tested RC2 implementation without functional code changes.
+- Two live sites upgraded; dashboard and homepage WebP inspector verified with no failed loads.
+- Final comprehensive Plugin Check: 14 native filesystem coding-standard errors, five warnings (fresh database queries and DONOTCACHEPAGE constant). Focused security scan: zero errors, four warnings. No independent security certification.
