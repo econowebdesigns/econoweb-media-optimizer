@@ -38,9 +38,12 @@ final class EWMO_Storage {
                 if (!self::safe_dir($folder) || !self::safe_dir($webp)) { $ok=false; continue; }
                 foreach (new DirectoryIterator($webp) as $file) {
                     if (!$file->isLink() && $file->isFile() &&
+                        // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink -- Delete only the exact validated generated path; wp_delete_file permits filters to redirect the path.
                         preg_match('/^\d+x\d+\.webp$/D', $file->getFilename()) && !@unlink($file->getPathname())) $ok=false;
                 }
+                // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- Remove only empty local directories; never recursively remove unknown files.
                 @rmdir($webp);
+                // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- Remove only empty local directories; never recursively remove unknown files.
                 @rmdir($folder);
             }
             if ($ok) delete_post_meta($id, EWMO_Engine::META);
@@ -48,7 +51,9 @@ final class EWMO_Storage {
             $ok=false;
         } finally {
             if (self::safe_dir($dir)) {
+                // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink -- Delete only the exact validated generated path; wp_delete_file permits filters to redirect the path.
                 $legacy = $dir."/.lock"; if (EWMO_Safety::exact($legacy)) @unlink($legacy);
+                // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- Remove only empty local directories; never recursively remove unknown files.
                 @rmdir($dir);
             }
             EWMO_Safety::unlock($lock);

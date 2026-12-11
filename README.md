@@ -22,7 +22,7 @@ Clear page/CDN caches after changing delivery settings. To restore originals, un
 
 ## Current limitations
 
-Version 0.9.0 is the public release of the tested 0.9.0-rc.2 code. Validated on local WordPress and two production websites. Public images only; third-party access controls and cached copies require separate review.
+Version 0.9.1 is a coding-standard maintenance release of the tested 0.9.0 implementation; only comments, version metadata and documentation changed. Validated on local WordPress and two production websites. Public images only; third-party access controls and cached copies require separate review.
 Matching full attachments and registered non-cropped proportional sizes in complete front-end HTML documents, including custom templates, carousels, classic thumbnails and core blocks, are eligible; existing picture elements, unknown/cropped srcsets, unsupported formats and external URLs are skipped.
 JPEG images with non-normal EXIF orientation, animated PNGs, sources over 16 MiB or 12 megapixels, and insufficient-memory jobs are skipped.
 Default quality 82, maximum output width 1536, bulk jobs up to three images, delivery pilot cap 100 attachments.
@@ -35,4 +35,3 @@ Back up before production deployment.
 ## Development
 
 Source is plain PHP, CSS and JavaScript; no build step or third-party bundled dependency. See CONTRIBUTING.md, SECURITY.md, CHANGELOG.md.
-

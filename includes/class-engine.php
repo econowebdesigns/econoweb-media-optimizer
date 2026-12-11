@@ -28,6 +28,7 @@ final class EWMO_Engine {
 
     private static function ensure_public_mode(string $file): void {
         if (DIRECTORY_SEPARATOR === chr(92)) return;
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_chmod -- Verified local permission mode; remote filesystem backends cannot guarantee the same local inode.
         if (!self::public_mode($file)) @chmod($file, 0644);
         if (!self::public_mode($file)) throw new RuntimeException('Public WebP permissions could not be verified (expected 0644). Delivery must remain disabled.');
     }
@@ -74,6 +75,7 @@ final class EWMO_Engine {
         try {
             // Bypass potentially stale post cache after obtaining the attachment lock.
             global $wpdb;
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Prepared existence check must bypass stale object caches during concurrent attachment deletion.
             if ($wpdb->get_var($wpdb->prepare("SELECT post_type FROM {$wpdb->posts} WHERE ID = %d", $id)) !== 'attachment') throw new RuntimeException('Attachment was deleted.');
             if (!EWMO_Safety::eligible($id)) throw new RuntimeException("Media is no longer eligible.");
             $current = $base;
@@ -106,9 +108,11 @@ final class EWMO_Engine {
                     if (!@imagewebp($canvas,$temp,$quality)) throw new RuntimeException('WebP encode failed.');
                     $probe = @getimagesize($temp);
                     if (!$probe || $probe['mime'] !== 'image/webp' || $probe[0] !== $width || $probe[1] !== $height || !@imagecreatefromwebp($temp)) throw new RuntimeException('WebP validation failed.');
+                    // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink -- Delete only the exact validated generated path; wp_delete_file permits filters to redirect the path.
                     if (filesize($temp) >= $bytes * 0.95) { unlink($temp); $temp=null; continue; }
                     // tempnam creates private files on Unix; public image derivatives must be readable by the web server.
                     self::ensure_public_mode($temp);
+                    // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename -- Atomic same-directory publish is required; filesystem move can fall back to copy and delete.
                     if (!rename($temp,$file)) throw new RuntimeException('Cannot publish derivative.');
                     $temp=null;
                     $created[]=$file;
@@ -124,16 +128,20 @@ final class EWMO_Engine {
             if (!$variants) throw new RuntimeException('No useful size savings.');
             if (hash_file('sha256',$source) !== $hash) throw new RuntimeException('Source changed during processing.');
             $manifest = array('version'=>1,'source_hash'=>$hash,'fingerprint'=>$fingerprint,'source_bytes'=>$bytes,'source_width'=>$info[0],'source_height'=>$info[1],'quality'=>$quality,'max_width'=>$max_width,'variants'=>$variants,'delivery_enabled'=>false);
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Prepared existence check must bypass stale object caches during concurrent attachment deletion.
             if (!EWMO_Safety::eligible($id) || $wpdb->get_var($wpdb->prepare("SELECT post_type FROM {$wpdb->posts} WHERE ID = %d", $id)) !== "attachment") throw new RuntimeException("Attachment changed or was deleted.");
             $old = get_post_meta($id,self::META,true);
             if ($old !== $manifest && !update_post_meta($id,self::META,$manifest)) throw new RuntimeException('Could not save manifest.');
             return $manifest;
         } catch (Throwable $e) {
+            // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink -- Delete only the exact validated generated path; wp_delete_file permits filters to redirect the path.
             foreach ($created as $file) { if (is_file($file) && !is_link($file)) @unlink($file); }
             return self::fail($e instanceof RuntimeException ? $e->getMessage() : 'Image processing failed.');
         } finally {
+            // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink -- Delete only the exact validated generated path; wp_delete_file permits filters to redirect the path.
             if ($temp && is_file($temp)) @unlink($temp);
             flock($lock,LOCK_UN);
+            // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Release native local flock handle on every exit path.
             fclose($lock);
         }
     }

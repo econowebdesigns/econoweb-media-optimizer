@@ -3,7 +3,7 @@ Tags: images, webp, performance, responsive images
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.9.0
+Stable tag: 0.9.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -18,6 +18,8 @@ Standalone open-source release for public media only. No external optimizer or A
 3. Open Media > Library, optimize a supported image, verify public derivative URLs and enable optimized delivery.
 
 == Changelog ==
+= 0.9.1 =
+Document narrowly scoped coding-standard exceptions for native atomic filesystem operations, fresh prepared queries, and cache interoperability; runtime behavior unchanged.
 = 0.9.0 =
 Security hardening, public-media eligibility and privacy-change cleanup, manual derivative removal, strict paths and locking.
 = 0.8.1 =
@@ -30,7 +32,3 @@ Support eligible featured images, Query Loop thumbnails and proportional WordPre
 
 = 0.6.4 =
 Verify POSIX permissions on generated derivatives and exclude invalid permission modes from delivery.
-
-
-
-

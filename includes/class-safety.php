@@ -50,10 +50,13 @@ final class EWMO_Safety {
         }
         $path = $base.'/ewmo/.locks/'.($id % 64).'.lock';
         if (is_link($path) || (file_exists($path) && !self::exact($path))) return false;
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Persistent local file handle is required for flock across concurrent requests.
         $lock = @fopen($path,'c');
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Release native local flock handle on every exit path.
         if (!$lock || !flock($lock,LOCK_EX|LOCK_NB)) { if ($lock) fclose($lock); return false; }
         return $lock;
     }
+    // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Release native local flock handle on every exit path.
     public static function unlock($lock): void { flock($lock,LOCK_UN); fclose($lock); }
 }
 

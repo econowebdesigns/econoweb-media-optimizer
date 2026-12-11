@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.1 - coding standards maintenance
+- Document specific native filesystem operations required for exact-path cleanup, atomic publishing, verified permissions and persistent locks.
+- Document fresh prepared existence queries and the standard cache interoperability constant.
+- Full local Plugin Check of the compliance candidate reported no errors or warnings; 61 regression and integration assertions passed. No functional changes or independent security certification.
+
 ## 0.8.1 - development preview
 - Clean all generated WebP generations and delivery settings on permanent Media Library deletion; preserve Trash and unrelated files.
 

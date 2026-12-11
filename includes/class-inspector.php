@@ -25,6 +25,7 @@ final class EWMO_Inspector {
 
     public static function mark_uncacheable(): void {
         if (!self::active()) return;
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Established cache-plugin interoperability constant; renaming would break cache exclusion.
         if (!defined('DONOTCACHEPAGE')) define('DONOTCACHEPAGE', true);
     }
 
