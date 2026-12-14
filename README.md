@@ -13,6 +13,8 @@ Copyright 2026 Econoweb Designs. Licensed under GPL-2.0-or-later; see LICENSE.tx
 
 ## Installation and use
 
+[Read the user guide](docs/USER-GUIDE.md) for step-by-step instructions, delivery checks and troubleshooting.
+
 Requires WordPress 6.5+, PHP 8.2+, GD WebP encoding and decoding, and writable local uploads.
 Install the release ZIP using Plugins > Add Plugin > Upload Plugin, activate, and test on staging.
 In Media > Library, optimize an image and check Use optimized image only after testing its public WebP URLs.
